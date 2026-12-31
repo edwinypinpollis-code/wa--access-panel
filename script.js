@@ -1,46 +1,60 @@
-function startScan() {
-  const phone = document.getElementById("phone").value.trim();
 
-  if (!phone) {
-    alert("Enter a phone number first");
+const form = document.getElementById("scanForm");
+const phoneInput = document.getElementById("phoneInput");
+const displayNumber = document.getElementById("displayNumber");
+const terminalLog = document.getElementById("terminalLog");
+const statusPill = document.getElementById("statusPill");
+const scanButton = document.getElementById("scanButton");
+
+const steps = [
+  ["[DEMO] Starting visual simulation...", "muted"],
+  ["[DEMO] Validating display input...", "amber"],
+  ["[DEMO] Loading sample report layout...", "amber"],
+  ["[DEMO] Drawing terminal activity...", "muted"],
+  ["[DEMO] Preview interface ready.", "green"],
+  ["[DEMO] No WhatsApp server contacted.", "green"],
+  ["[DEMO] No OTP, messages, or location accessed.", "muted"]
+];
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const value = phoneInput.value.trim();
+
+  if (!value) {
+    phoneInput.focus();
+    alert("Please enter a demo number");
     return;
   }
 
-  const terminal = document.getElementById("terminal");
-  const bar = document.getElementById("bar");
-  const status = document.getElementById("status");
-  const profileNumber = document.getElementById("profileNumber");
-  const profileName = document.getElementById("profileName");
-  const profileStatus = document.getElementById("profileStatus");
+  displayNumber.textContent = value;
+  terminalLog.replaceChildren();
 
-  terminal.textContent = "";
-  bar.style.width = "0%";
+  statusPill.textContent = "RUNNING";
+  scanButton.disabled = true;
+  scanButton.textContent = "SCANNING";
 
-  profileNumber.textContent = phone;
-  profileName.textContent = "Sample Profile";
-  profileStatus.textContent = "Preview only";
-
-  const steps = [
-    "[SYS] Initializing console...",
-    "[INFO] Checking entered number...",
-    "[SIM] Rendering sample profile...",
-    "[SIM] Preparing security preview...",
-    "[SYS] Simulation completed."
-  ];
-
-  let i = 0;
-  status.textContent = "PROCESSING";
+  let index = 0;
 
   const timer = setInterval(() => {
-    terminal.textContent += steps[i] + "\n";
-    i++;
-
-    bar.style.width =
-      Math.round((i / steps.length) * 100) + "%";
-
-    if (i >= steps.length) {
+    if (index >= steps.length) {
       clearInterval(timer);
-      status.textContent = "SIMULATION COMPLETE";
+
+      statusPill.textContent = "DEMO READY";
+      scanButton.disabled = false;
+      scanButton.textContent = "RUN AGAIN";
+
+      return;
     }
-  }, 700);
-}
+
+    const line = document.createElement("p");
+
+    line.className = steps[index][1];
+    line.textContent = steps[index][0];
+
+    terminalLog.appendChild(line);
+
+    index++;
+
+  }, 650);
+});
