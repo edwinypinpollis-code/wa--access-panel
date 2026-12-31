@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Access Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">WA <span>ACCESS LAB</span></div>
+  <div class="online">● DEMO ONLINE</div>
+</header>
+
+<div class="layout">
+
+<aside>
+  <h2>CONTROL PANEL</h2>
+  <div class="nav active">⌂ Dashboard</div>
+  <div class="nav">⌕ Target Search</div>
+  <div class="nav">▣ Profile Preview</div>
+  <div class="nav">▤ Activity Log</div>
+  <div class="nav">⚙ Settings</div>
+  <div class="side-note">CYBER LAB<br>SIMULATION MODE</div>
+</aside>
+
+<main>
+  <div class="heading">
+    <small>SECURITY CONSOLE / DEMO</small>
+    <h1>WhatsApp Access Panel</h1>
+    <p>Interactive visual security simulation</p>
+  </div>
+
+  <section class="card">
+    <h3>Target Number</h3>
+    <div class="input-row">
+      <input id="phone" type="tel" placeholder="+91 Enter mobile number">
+      <button id="scanBtn" onclick="startScan()">START SCAN</button>
+    </div>
+    <p class="hint">Demo only. No real WhatsApp account is accessed.</p>
+  </section>
+
+  <section class="card">
+    <h3>Scanning Activity</h3>
+    <div class="terminal" id="terminal">
+      [SYSTEM] Console initialized
+      [SYSTEM] Waiting for input...
+    </div>
+    <div class="progress">
+      <div id="bar"></div>
+    </div>
+    <div id="status">Waiting for demo scan</div>
+  </section>
+
+  <section class="card profile">
+    <h3>Sample Profile</h3>
+    <div class="profile-row">
+      <div class="avatar">WA</div>
+      <div>
+        <h2>Demo Contact</h2>
+        <p id="profileNumber">No number entered</p>
+        <span class="green">● SIMULATED PROFILE</span>
+      </div>
+    </div>
+    <div class="metrics">
+      <div><b>DEMO</b><small>Connection</small></div>
+      <div><b>0</b><small>Real Chats</small></div>
+      <div><b>OFF</b><small>Live Access</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Security Information</h3>
+    <p>Profile Lookup : Demo only</p>
+    <p>Chat Extraction : Disabled</p>
+    <p>Device Access : Not Connected</p>
+    <p>Privacy Status : Protected</p>
+  </section>
+
+  <div class="footer">
+    WA ACCESS LAB • EDUCATIONAL SIMULATION
+  </div>
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
